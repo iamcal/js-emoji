@@ -356,8 +356,11 @@
 		var extra = '';
 		var var_idx = null;
 		if (typeof variation === 'object'){
-			extra = self.replacement(variation.idx, variation.actual, variation.wrapper, undefined, true);
 			var_idx = variation.idx;
+			var tones = var_idx.split('-');
+			for (var i = 0; i < tones.length; i++){
+				extra += self.replacement(tones[i], variation.actual, variation.wrapper, undefined, true);
+			}
 		}
 
 		// deal with simple modes (colons and text) first

@@ -127,6 +127,19 @@ describe("Skin variations", function(){
 		expect(emoji.replace_unified(thumbsup+' '+skin4)).toBe(emoji_span('1f44d')+' '+emoji_span('1f3fd'));
 	});
 
+	it("replaces unified sequences with two skin tone modifiers", function(){
+
+		var couple = '\u{1f469}\u{1f3fb}\u{200d}\u{2764}\u{fe0f}\u{200d}\u{1f468}\u{1f3fc}';
+		var hands = '\u{1f9d1}\u{1f3fb}\u{200d}\u{1f91d}\u{200d}\u{1f9d1}\u{1f3fc}';
+		expect(emoji.replace_unified(couple)).toBe(emoji_span('1f469-1f3fb-200d-2764-fe0f-200d-1f468-1f3fc'));
+		expect(emoji.replace_unified(hands)).toBe(emoji_span('1f9d1-1f3fb-200d-1f91d-200d-1f9d1-1f3fc'));
+
+		emoji.allow_native = true;
+		emoji.replace_mode = 'unified';
+		expect(emoji.replace_unified(couple)).toBe(couple);
+		expect(emoji.replace_unified(hands)).toBe(hands);
+	});
+
 	it("replaces colon sequences correctly with unified codepoints", function(){
 
 		emoji.allow_native = true;
